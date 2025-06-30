@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+    --color-base-10: #FFF1EB;
+    --color-base-19: #F2E5DF;
+    --color-base-9: #F2E5DF;
+    --color-base-8: #C3B9B4;
+    --color-base-7: #ABA29E;
+    --color-base-6: #928B87;
+    --color-base-5: #7A7471;
+    --color-base-4: #625C5A;
+    --color-base-3: #494543;
+    --color-base-2: #312E2D;
+    --color-base-1: #181716;
+    --color-base-0: #000000;
+    --color-base: #F0C7A8;
+
+    --color-beige-10: #FFC28C;
+    --color-beige-19: #F2B885;
+    --color-beige-18: #E6AE7E;
+
+    --color-yellow-10: #FFA04D;
+    --color-yellow-9: #E68C3E;
+    --color-yellow-8: #FFAD66;
+    --color-yellow-7: #B36D30;
+    --color-yellow-6: #995D29;
+    --color-yellow-5: #804E23;
+    --color-yellow-4: #663E1C;
+    --color-yellow-3: #4C2E15;
+    --color-yellow-2: #331F0E;
+    --color-yellow-1: #190F07;
+    --color-yellow-0: #000000;
+
+    --color-orange-10: #D5451B;
+    --color-orange-9: #C03E18;
+    --color-orange-8: #AA3716;
+    --color-orange-7: #953013;
+    --color-orange-6: #802910;
+    --color-orange-5: #6B230E;
+    --color-orange-4: #551C0B;
+    --color-orange-3: #401508;
+    --color-orange-2: #2B0E05;
+    --color-orange-1: #150703;
+    --color-orange-0: #000000;
+    --color-orange: #F09B59;
+
+    --color-brown-10: #521C0D;
+    --color-brown-9: #4A190C;
+    --color-brown-8: #42160A;
+    --color-brown-7: #391409;
+    --color-brown-6: #311108;
+    --color-brown-5: #290E07;
+    --color-brown-4: #210B05;
+    --color-brown-3: #190804;
+    --color-brown-2: #100603;
+    --color-brown-1: #080301;
+    --color-brown-0: #000000;
+}
+
+html, body {
+    height: 100dvh;
+    width: 100dvw;
+}
