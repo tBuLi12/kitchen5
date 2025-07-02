@@ -18,30 +18,34 @@
 </script>
 
 <div class="bg-beige-10 flex h-full flex-col">
-	<div class="flex grow flex-col gap-6 overflow-auto p-6">
-		{#each filteredRecipes as recipe}
-			<a
-				class="bg-base-10 border-orange-10 flex h-44 min-h-44 flex-col overflow-hidden border-b-3 text-black shadow-md hover:brightness-100"
-				href="{base}/recipe/{recipe.recipeId}"
-			>
-				<div class="relative flex grow items-center justify-center overflow-hidden">
-					<img src="{base}/chicken.png" />
-				</div>
-				<div class="h-2/3 bg-[#ffd8b5] px-3 py-1.5 overflow-ellipsis">
-					<div class="-mb-0.5 text-lg font-medium">
-						{recipe.name}
+	{#if filteredRecipes.length > 0}
+		<div
+			class="grid grow grid-cols-1 content-start gap-6 overflow-auto p-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+		>
+			{#each filteredRecipes as recipe}
+				<a
+					class="bg-base-10 border-orange-10 flex h-44 min-h-44 flex-col overflow-hidden border-b-3 text-black shadow-md hover:brightness-100"
+					href="{base}/recipe/{recipe.recipeId}"
+				>
+					<div class="relative flex grow items-center justify-center overflow-hidden">
+						<img src="{base}/chicken.png" />
 					</div>
-					<div class="text-base-3 text leading-tight">
-						{recipe.description}
+					<div class="h-2/3 bg-[#ffd8b5] px-3 py-1.5 overflow-ellipsis">
+						<div class="-mb-0.5 text-lg font-medium">
+							{recipe.name}
+						</div>
+						<div class="text-base-3 text leading-tight">
+							{recipe.description}
+						</div>
 					</div>
-				</div>
-			</a>
-		{:else}
-			<div class="h-full w-full text-lg text-base-3 flex items-center justify-center">
-				No recipes found
-			</div>
-		{/each}
-	</div>
+				</a>
+			{/each}
+		</div>
+	{:else}
+		<div class="text-base-3 flex w-full grow items-center justify-center text-lg">
+			No recipes found
+		</div>
+	{/if}
 	<div class="flex h-16 gap-3 bg-[#FFCFA6] p-3 shadow">
 		{#if mode === 'base'}
 			<button class="bg-yellow-8 text-base-1 flex h-12 grow items-center justify-center shadow-sm">
