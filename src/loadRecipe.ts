@@ -1,21 +1,26 @@
 import { Database } from 'bun:sqlite';
+import * as path from 'path';
 
 const db = new Database('db.sqlite', { create: true });
 
-const text = await Bun.file(Bun.argv.at(-1)!).text();
+const recipePath = Bun.argv.at(-1)!;
+const id = path.parse(recipePath).name;
+
+const text = await Bun.file(recipePath).text();
 
 const [name, description, ingredients, body] = text.split('---').map((section) => section.trim());
 
-if (!name || !description || !ingredients || !body) {
+if (!id || !name || !description || !ingredients || !body) {
 	throw new Error('Invalid recipe');
 }
 
 db.query(
 	`
-    INSERT INTO recipes (name, description, ingredients, body)
-    VALUES ($name, $description, $ingredients, $body)
+    INSERT INTO recipes (recipe_id, name, description, ingredients, body)
+    VALUES ($recipe_id, $name, $description, $ingredients, $body)
 `
 ).run({
+	$recipe_id: id,
 	$name: name,
 	$description: description,
 	$ingredients: ingredients,

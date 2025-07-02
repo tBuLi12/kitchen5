@@ -4,7 +4,7 @@ const db = new Database('db.sqlite', { create: true });
 
 db.run(`
     CREATE TABLE IF NOT EXISTS recipes (
-        recipe_id integer PRIMARY KEY NOT NULL,
+        recipe_id text PRIMARY KEY NOT NULL,
         name text NOT NULL,
         description text NOT NULL,
         body text NOT NULL,
@@ -12,14 +12,14 @@ db.run(`
     ) STRICT;
 
     CREATE TABLE IF NOT EXISTS sessions (
-        session_id TEXT NOT NULL PRIMARY KEY,
-        secret_hash BLOB NOT NULL,
-        created_at INTEGER NOT NULL
+        session_id text NOT NULL PRIMARY KEY,
+        secret_hash blob NOT NULL,
+        created_at integer NOT NULL
     ) STRICT;
 `);
 
 export type RecipeHeader = {
-	recipeId: number;
+	recipeId: string;
 	name: string;
 	description: string;
 };
@@ -39,7 +39,7 @@ const getRecipeQuery = db.query(
 	'SELECT recipe_id as "recipeId", name, description, body, ingredients FROM recipes WHERE recipe_id = $recipe_id'
 );
 
-export function getRecipe(recipe_id: number): Recipe | null {
+export function getRecipe(recipe_id: string): Recipe | null {
 	return getRecipeQuery.get({ $recipe_id: recipe_id }) as Recipe | null;
 }
 

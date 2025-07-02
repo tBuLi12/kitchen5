@@ -21,7 +21,7 @@
 	<div class="flex grow flex-col gap-6 overflow-auto p-6">
 		{#each filteredRecipes as recipe}
 			<a
-				class="bg-base-10 border-orange-10 flex h-42 flex-col overflow-hidden border-b-3 text-black shadow-md hover:brightness-100"
+				class="bg-base-10 border-orange-10 flex h-44 min-h-44 flex-col overflow-hidden border-b-3 text-black shadow-md hover:brightness-100"
 				href="{base}/recipe/{recipe.recipeId}"
 			>
 				<div class="relative flex grow items-center justify-center overflow-hidden">
@@ -31,7 +31,7 @@
 					<div class="-mb-0.5 text-lg font-medium">
 						{recipe.name}
 					</div>
-					<div class="text-base-3 text">
+					<div class="text-base-3 text leading-tight">
 						{recipe.description}
 					</div>
 				</div>
