@@ -13,7 +13,6 @@
     --color-base-2: #312E2D;
     --color-base-1: #181716;
     --color-base-0: #000000;
-    --color-base: #F0C7A8;
 
     --color-beige-10: #FFC28C;
     --color-beige-19: #F2B885;
@@ -57,7 +56,16 @@
     --color-brown-0: #000000;
 }
 
+@font-face {
+    font-family: "Quicksand";
+    src: url("./assets/Quicksand.ttf");
+}
+
+html {
+    font-family: "Quicksand";
+}
+
 html, body {
-    height: 100dvh;
-    width: 100dvw;
+    height: 100svh;
+    width: 100svw;
 }

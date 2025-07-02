@@ -2,6 +2,7 @@
 	import erase from '../assets/erase.svg';
 	import { page } from '$app/state';
 	import type { RecipeHeader } from '$lib/db.server';
+	import { base } from '$app/paths';
 
 	let search = $state('');
 
@@ -20,23 +21,23 @@
 	<div class="flex grow flex-col gap-6 overflow-auto p-6">
 		{#each filteredRecipes as recipe}
 			<a
-				class="bg-base-10 border-orange-10 flex h-42 flex-col overflow-hidden border-t-3 text-black shadow-md hover:brightness-95"
-				href="/recipe/{recipe.recipeId}"
+				class="bg-base-10 border-orange-10 flex h-42 flex-col overflow-hidden border-b-3 text-black shadow-md hover:brightness-100"
+				href="{base}/recipe/{recipe.recipeId}"
 			>
 				<div class="relative flex grow items-center justify-center overflow-hidden">
-					<img src="/chicken.png" />
+					<img src="{base}/chicken.png" />
 				</div>
-				<div class="h-2/3 bg-[#FFDDBF] p-3 overflow-ellipsis">
-					<div class="pb-1 text-lg">
+				<div class="h-2/3 bg-[#ffd8b5] px-4 py-3 overflow-ellipsis">
+					<div class="pb-0.5 text-xl font-medium">
 						{recipe.name}
 					</div>
-					<div class="text-base-3">
+					<div class="text-base-3 text-lg">
 						{recipe.description}
 					</div>
 				</div>
 			</a>
 		{:else}
-			<div class="h-full w-full text-lg text-base-3 flex items-center justify-center">
+			<div class="h-full w-full text-xl text-base-3 flex items-center justify-center">
 				No recipes found
 			</div>
 		{/each}
@@ -54,16 +55,26 @@
 			</button>
 		{:else if mode === 'search'}
 			<input
-				class="bg-base-10 border-orange-10 mt-auto h-12 grow border-l-3 p-3 text-lg shadow-sm outline-none"
+				class="bg-base-10 border-orange-10 mt-auto h-12 min-w-0 grow border-l-3 p-3 text-lg shadow-sm outline-none"
 				placeholder="Search"
 				bind:value={search}
 			/>
 			<button
-				class="bg-orange-9 text-base-10 flex h-12 w-12 items-center justify-center p-3 shadow-sm hover:cursor-pointer"
+				class="icon-erase bg-orange-9 text-base-10 relative flex h-12 min-w-12 items-center justify-center p-3 shadow-sm hover:cursor-pointer"
 				onclick={() => (search = '')}
+				onpointerdown={(e) => e.preventDefault()}
 			>
-				<img src={erase} alt="X" />
 			</button>
 		{/if}
 	</div>
 </div>
+
+<style>
+	.icon-erase::before {
+		position: absolute;
+		inset: 0.5rem;
+		content: '';
+		background-color: var(--color-base-10);
+		mask-image: url('../assets/erase.svg');
+	}
+</style>

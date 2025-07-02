@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { base } from '$app/paths';
 	import { page } from '$app/state';
 	import type { Recipe } from '$lib/db.server';
 
@@ -6,38 +7,43 @@
 
 	let mode = $state('ingredients' as 'ingredients' | 'directions');
 
-	const inactiveClass = 'brightness-90 hover:brightness-95 hover:cursor-pointer';
+	const inactiveClass = 'text-base-3 hover:brightness-95 hover:cursor-pointer';
+	const activeClass = 'text-base-1 border-b-orange-10';
 </script>
 
 <div class="bg-beige-10 flex h-full flex-col">
-	<img class="h-42 object-cover shadow-md" src="/chicken.png" />
+	<img class="h-42 object-cover shadow-md" src="{base}/chicken.png" />
 	<div class="bg-beige-10 flex h-full flex-col shadow-sm">
-		<div class="bg-yellow-8 border-orange-10 border-l-4 px-4 py-3 text-xl shadow-sm">
+		<div class="border-orange-10 border-l-4 bg-[#ffd8b5] px-4 py-3 text-2xl font-medium shadow-sm">
 			{recipe.name}
-			<div class="text-base-2 pt-0.5 text-sm">{recipe.description}</div>
+			<div class="text-base-3 pt-0.5 text-base">{recipe.description}</div>
 		</div>
 		<div class="flex h-full flex-col gap-4 p-4">
 			{#if mode === 'ingredients'}
-				<div class="flex items-center justify-center text-xl font-semibold">
-					<span class="text-3xl">🧈</span> Ingredients
+				<div class="flex items-center justify-center text-2xl font-semibold">
+					<span class="p-1 text-4xl">🧈</span> Ingredients
 				</div>
-				<div class="whitespace-pre-wrap">{recipe.ingredients}</div>
+				<div class="text-lg whitespace-pre-wrap">{recipe.ingredients}</div>
 			{:else if mode === 'directions'}
-				<div class="flex items-center justify-center text-xl font-semibold">
-					<span class="text-3xl">🔪</span>Directions
+				<div class="flex items-center justify-center text-2xl font-semibold">
+					<span class="p-1 text-4xl">🔪</span> Directions
 				</div>
-				<div class="whitespace-pre-wrap">{recipe.body}</div>
+				<div class="text-lg whitespace-pre-wrap">{recipe.body}</div>
 			{/if}
 		</div>
-		<div class="bg-beige-18 border-base-4 flex h-18 drop-shadow-lg">
+		<div class="border-base-4 flex h-20 bg-[#FFCFA6] drop-shadow-lg">
 			<button
-				class="bg-yellow-8 border-base-4 grow text-lg {mode !== 'ingredients' ? inactiveClass : ''}"
+				class=" grow border-y-4 border-transparent text-xl font-medium {mode !== 'ingredients'
+					? inactiveClass
+					: activeClass}"
 				onclick={() => (mode = 'ingredients')}
 			>
 				Ingredients
 			</button>
 			<button
-				class="bg-yellow-8 grow text-lg {mode !== 'directions' ? inactiveClass : ''}"
+				class=" grow border-y-4 border-transparent text-xl font-medium {mode !== 'directions'
+					? inactiveClass
+					: activeClass}"
 				onclick={() => (mode = 'directions')}
 			>
 				Directions
